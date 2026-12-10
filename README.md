@@ -6,7 +6,7 @@ nStructure is a modern web application for documenting and visualizing physical 
 
 ## Screenshots
 
-All screenshots show the built-in demo data (`APP_DEMO_MODE=true`), so you can see exactly the same thing a minute after cloning.
+The infrastructure gallery below uses the built-in demo data (`APP_DEMO_MODE=true`). The monitoring and UPS previews further down use additional fictional sample devices and readings.
 
 | | |
 |---|---|
@@ -14,6 +14,30 @@ All screenshots show the built-in demo data (`APP_DEMO_MODE=true`), so you can s
 | ![Locations](docs/screenshots/locations.png)<br>**Locations** — capacity and utilization per building | ![Location details](docs/screenshots/location.png)<br>**Location details** — server rooms, racks and photos |
 | ![Rack elevation](docs/screenshots/rack.png)<br>**Rack elevation** — interactive front view of every rack unit | ![Patch panel](docs/screenshots/patch-panel.png)<br>**Patch panel** — port-level view with fiber colors and status |
 | ![Fiber cables](docs/screenshots/cables.png)<br>**Cables** — capacity, medium, length and status | ![Light theme](docs/screenshots/dashboard-light.png)<br>**Light theme** — every page in light and dark |
+
+## Environmental monitoring and backup power
+
+Alongside fiber documentation, nStructure supports environmental monitoring through SNMP and ICMP, with historical charts stored in VictoriaMetrics and email alerts for configured recipients and groups. Monitor temperature, humidity, device reachability, response times and digital inputs, including grid and generator power phases. Sensors can be associated with server rooms and racks.
+
+The screenshots in this section preview the current development version. The UPS inventory and updated power-state timeline are not yet included in the public `main` branch. All devices, addresses and readings shown here are fictional; no production data is used. Sensor monitoring requires a full installation with MySQL, VictoriaMetrics and the polling daemon; it is not populated in the built-in demo.
+
+### Sensor overview and history
+
+The sensor overview brings climate readings, connectivity and grid/generator status together. Historical charts show temperature, humidity and ping latency. The development power timeline shows each input separately, making power failures, missing phases and generator operation easy to trace.
+
+![Environmental sensor overview with fictional climate and power monitors](docs/screenshots/sensors.png)
+
+| | |
+|---|---|
+| ![Ping latency and grid/generator power-state history](docs/screenshots/sensor-charts.png)<br>**Power history** — grid phases, generator operation and device connectivity | ![Temperature and ping response-time history](docs/screenshots/sensor-climate.png)<br>**Climate history** — temperature readings and network response times |
+
+### UPS inventory
+
+Document UPS devices by location and server room, with manufacturer, model, serial and inventory numbers, rated power (VA/W), IP address and a link to the management interface. Record operating status, battery type and count, replacement dates and service notes. The overview highlights overdue batteries and replacements due within 90 days; each device has its own detail page.
+
+| | |
+|---|---|
+| ![UPS inventory with operating status and battery replacement dates](docs/screenshots/ups.png)<br>**UPS overview** — searchable inventory, placement and battery service dates | ![UPS device details with power ratings, batteries and placement](docs/screenshots/ups-detail.png)<br>**UPS details** — specifications, management link and battery records |
 
 ## Stack
 
